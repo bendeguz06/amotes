@@ -14,9 +14,10 @@ Install the [Typst CLI](https://github.com/typst/typst#installation). Start your
 | Claude Code | Create a root `CLAUDE.md` containing the single line `@AGENTS.md`. [Setup](https://code.claude.com/docs/en/quickstart) · [File imports](https://code.claude.com/docs/en/memory#import-additional-files) | `claude` |
 | Other agents | Use an agent with local file access. Configure it to load `AGENTS.md`, or ask it to read the file at the start of each session. | Open the project directory in the agent. |
 
-## Workflow
+## Using the notebook
 
-1. **Start with a question.** The agent reads `CONTEXT.md` for prior progress and consults the notes relevant to your question. For example, “I understand matrix multiplication. Help me find the eigenvectors of a 2 × 2 matrix, one hint at a time.”
-2. **Build the notes as you work.** The agent records useful definitions, derivations, and examples in topic-specific `.typ` files. It includes new topics in their parent document so the full notebook remains reachable from the root `main.typ`.
-3. **Preview changes live.** Run `typst watch main.typ` in a second terminal from the project root and open `main.pdf`. Typst rebuilds the PDF as the source files change.
-4. **Resume with any agent.** After a learning session, the agent updates `CONTEXT.md` with what you understood and which questions remain open. Another agent can continue from those files without the previous chat history.
+Place PDFs, lecture notes and exercise sheets in `literature/`. Its contents stay local. Agents can inspect scanned pages and extract passages themselves. Start with a question or an exercise and tell the agent what you have tried.
+
+Open `main.typ` for the reading routes and clickable outline. Each mathematical node under `knowledge/` develops an argument, cites the pages it uses and links to related results. Run `typst watch main.typ` and open `main.pdf` for live reading, or run `typst compile main.typ` for a single build. The notebook compiles independently of the local PDFs.
+
+`CONTEXT.md` records where to resume. `history/` preserves earlier discussions, attempts and corrections separately from the rendered notes. The learner's own explanations and independent attempts determine progress.
