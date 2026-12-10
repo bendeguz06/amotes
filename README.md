@@ -1,4 +1,4 @@
-# amotes
+# <img src="amotes.png" alt="amotes" width="240">
 
 An agent-driven workflow for building a mathematical knowledge base in a local directory. [AGENTS.md](AGENTS.md) defines how agents guide problem solving, organize notes by topic, and connect related results. The notes are written in Typst and compile into a single navigable PDF.
 
