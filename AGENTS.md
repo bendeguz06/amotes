@@ -10,12 +10,34 @@ Amotes is a persistent mathematical notebook shaped by the learner's questions. 
 - Identify source statements and adapted proofs at the point of use. Mark notebook derivations, examples and intuition clearly. An original proof should follow from stated premises or linked results. If an exact statement, diagram or convention cannot be verified, record the missing source in CONTEXT.md and defer that claim. Never invent references or require the learner to transcribe a PDF.
 - Keep local literature out of Git. Use ordinary local file access and native Typst.
 
-## Mathematical knowledge
+## Writing knowledge nodes in Noteworthy
 
-- Start with the mathematical obstacle. Search existing nodes for its prerequisites. Give one concept or tightly connected argument a stable home under knowledge/. Add a branch only when there is material for it.
-- Develop intuition, then state the precise definition or result. Show why it holds. Use examples to test definitions and counterexamples to expose the role of a hypothesis. Prioritize a complete argument over broad coverage.
-- Reuse definitions by linking to their labeled headings. Make the reason for each connection clear. Courses can supply reading routes through the same nodes. Avoid parallel course summaries, formula catalogs and speculative topic outlines.
-- Keep main.typ as the central clickable outline. Include each node once, directly or through a branch entry point. Maintain heading hierarchy, meaningful labels and readable notation. Compile with `typst compile main.typ` after edits and check references and layout.
+- Start from the learner’s mathematical obstacle. Search `knowledge/` for prerequisites and give each concept or tightly connected argument one stable home. Add a branch when it has material. A course reading route can link to the same nodes.
+- Apply the Noteworthy document template only in `main.typ`. It supplies the title, page furniture, heading numbers and clickable Knowledge tree. Include each node once, directly or through its branch. Use heading levels that reflect that hierarchy and stable, descriptive labels. Link to a prerequisite with `@label` where the reader needs it and explain the connection.
+- Import the environments a node uses from `"/notebook.typ"`. The leading slash resolves from the Typst project root even in a nested branch. Keep the package version in `notebook.typ`.
+- Open with intuition in ordinary prose. Use `#definition` to introduce a term, `#theorem` for a result, and `#proof` to develop its argument. Use `#example` to test a definition and `#counter-example` to show how a conclusion fails when a hypothesis is dropped. Use `#exercise` for a reusable problem. Choose the blocks the argument needs.
+- Attribute a sourced statement or adapted proof beside its block using the verified locator described above. Label a notebook derivation and state its premises. The following standalone node illustrates the latter convention.
+
+```typst
+#import "/notebook.typ": theorem, proof
+
+= Sums of even integers <sums-of-even-integers>
+
+Think of an even integer as twice a whole number of units.
+Adding two such integers adds their units while keeping the factor of two.
+
+#theorem(title: "Closure under addition")[
+  If $a$ and $b$ are even integers, then $a + b$ is even.
+]
+
+#proof[
+  _Notebook derivation from the definition of evenness._
+  Write $a = 2m$ and $b = 2n$ for integers $m$ and $n$.
+  Then $a + b = 2(m + n)$. Since $m + n$ is an integer, the sum is even.
+]
+```
+
+Compile from the project root with `typst compile main.typ`. Check the outline, links, math and proof layout in the resulting PDF.
 
 ## Tutoring and continuity
 
